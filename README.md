@@ -12,7 +12,7 @@
 - ## how to run
 - The outputs should be saved. Open the notebook in Google Colab (click the "Open in Colab" badge or upload the .ipynb) and choose Runtime → Run all.
 
--### how to build loa enriched 
+-## how to build loa enriched 
 
 """Join Census ACS 2020-2024 5-year demographics onto the Loa price benchmarks.
 
@@ -30,12 +30,12 @@ census = pd.read_csv("census_acs2024.csv")
 demo_cols = ["population", "median_age", "median_income", "poverty_rate",
              "uninsured_rate", "pct_bachelors", "median_rent"]
 
-# City-level Census values, joined on Loa's "location" column (e.g. "Phoenix, AZ")
+## City-level Census values, joined on Loa's "location" column (e.g. "Phoenix, AZ")
 city = (census[census["level"] == "city"]
         .rename(columns={"key": "location"})[["location"] + demo_cols]
         .rename(columns={c: "city_" + c for c in demo_cols}))
 
-# State-level Census values, joined on Loa's "state" column (e.g. "AZ")
+## State-level Census values, joined on Loa's "state" column (e.g. "AZ")
 state = (census[census["level"] == "state"]
          .rename(columns={"key": "state"})[["state"] + demo_cols]
          .rename(columns={c: "state_" + c for c in demo_cols}))
